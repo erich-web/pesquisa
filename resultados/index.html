@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Resultado da pesquisa MISE</title>
+<style>
+:root{
+  --acc:#0E9F6E; --acc-l:#E8F6F0;
+  --bom:#0E9F6E; --atencao:#B45309; --serio:#C0392B;
+  --ink:#14181F; --ink2:#3C4753; --dim:#6E7C8A; --line:#E3E7EB;
+  --bg:#F6F7F9; --card:#FFFFFF; --trilho:#EDF0F3;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --acc:#34C793; --acc-l:#12241E;
+    --bom:#34C793; --atencao:#E0A345; --serio:#E8705E;
+    --ink:#EDF1F5; --ink2:#B4BFCA; --dim:#8896A4; --line:#252D35;
+    --bg:#0F1317; --card:#161C22; --trilho:#212932; }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:26px 18px 60px}
+
+h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.sub{font-size:13.5px;color:var(--dim);margin-top:5px}
+h2{font-size:13px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--dim);margin:34px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+
+/* hero */
+.hero{text-align:center;padding:26px 18px}
+.hero .num{font-size:70px;font-weight:800;letter-spacing:-.045em;line-height:1;
+  font-variant-numeric:tabular-nums;color:var(--acc)}
+.hero .rot{font-size:15px;font-weight:700;margin-top:8px}
+.hero .exp{font-size:13px;color:var(--dim);margin-top:8px;line-height:1.5;max-width:440px;
+  margin-left:auto;margin-right:auto}
+.vered{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 15px;
+  border-radius:10px;font-size:14px;font-weight:700;text-align:left;line-height:1.4}
+.vered .ic{font-size:16px;flex-shrink:0}
+.v-forte{background:rgba(14,159,110,.13);color:var(--bom)}
+.v-moderado{background:rgba(180,83,9,.13);color:var(--atencao)}
+.v-fraco{background:rgba(192,57,43,.13);color:var(--serio)}
+.v-poucos{background:var(--trilho);color:var(--ink2)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media (max-width:560px){ .tiles{grid-template-columns:repeat(2,1fr)} }
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile .v{font-size:24px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.tile .l{font-size:11.5px;color:var(--dim);margin-top:6px;line-height:1.35}
+
+/* barras */
+.linha{padding:13px 0;border-bottom:1px solid var(--line)}
+.linha:last-child{border-bottom:0}
+.topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rot{font-size:14.5px;font-weight:600;line-height:1.3}
+.val{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;flex-shrink:0}
+.det{font-size:12px;color:var(--dim);margin-top:2px;line-height:1.35}
+.trilho{height:9px;background:var(--trilho);border-radius:5px;margin-top:9px;overflow:hidden}
+.fill{height:100%;background:var(--acc);border-radius:5px;width:0;transition:width .5s ease}
+.fill.at{background:var(--atencao)}
+.fill.se{background:var(--serio)}
+.np{font-size:12.5px;color:var(--dim);font-weight:600;font-style:italic}
+
+.nota{font-size:12.5px;color:var(--dim);line-height:1.55;margin-top:12px}
+.aviso{background:rgba(180,83,9,.10);border-left:3px solid var(--atencao);border-radius:0 8px 8px 0;
+  padding:12px 14px;margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.pess{font-size:11.5px;color:var(--dim);font-weight:600;font-variant-numeric:tabular-nums}
+footer{margin-top:38px;font-size:12px;color:var(--dim);line-height:1.6;text-align:center}
+.carreg{text-align:center;padding:70px 20px;color:var(--dim);font-size:15px}
+.erro{background:rgba(192,57,43,.1);border-radius:12px;padding:18px;font-size:14px;color:var(--serio)}
+button.rec{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;
+  font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Resultado da pesquisa</h1>
+  <div class="sub" id="sub">Carregando...</div>
+  <div id="app"><div class="carreg">Buscando os dados...</div></div>
+  <footer>
+    Só números agregados. Nenhuma resposta individual e nenhum texto escrito sai do banco.<br>
+    Grupos com menos de 5 pessoas não são mostrados, para não identificar ninguém.
+  </footer>
+</div>
+
+<script>
+const API = "https://gqcjuivtogtqapqyjpns.supabase.co/functions/v1/pesquisa-mise?painel=rpe-2026";
+
+const VEREDITO = {
+  forte:    {ic:"●", cl:"v-forte",    tx:"Sinal forte. Existe um núcleo real de usuários — vale construir o piloto."},
+  moderado: {ic:"●", cl:"v-moderado", tx:"Sinal moderado. É um nicho, não a maioria. Vale piloto focado no segmento onde ele está."},
+  fraco:    {ic:"●", cl:"v-fraco",    tx:"Sinal fraco. A tese de que o colaborador quer usar não se sustenta. Leia as respostas abertas antes de decidir."},
+  poucos:   {ic:"○", cl:"v-poucos",   tx:"Ainda são poucas respostas. Trate como direção, não como prova."}
+};
+const TITULOS = {
+  carreira:"Por intenção de carreira", idade:"Por idade", funcao:"Por função",
+  barreira:"O que travaria o uso", formato:"Como preferem aprender", tema:"O que querem aprender"
+};
+// os valores chegam do banco como códigos sem acento; aqui viram texto legível
+const ROTULOS = {
+  "Carreira":"Quer fazer carreira no ramo", "Talvez":"Talvez fique no ramo",
+  "Temporario":"Acha que é temporário", "Nao sei":"Não sabe",
+  "ate 21":"Até 21 anos", "22 a 29":"De 22 a 29 anos", "30 a 39":"De 30 a 39 anos", "40 ou mais":"40 anos ou mais",
+  "Caixa ou recepção":"Caixa ou recepção",
+  "Sem tempo":"Não tem tempo", "Celular ruim":"Celular ou internet ruim",
+  "Nao gosto de estudar":"Não gosta de estudar", "Nao muda nada":"Acha que não mudaria nada",
+  "Vai ser chato":"Acha que vai ser chato", "Se for obrigado":"Se virar obrigação",
+  "Chefe vendo nota":"Se o chefe vir as notas", "Nada me impediria":"Nada impediria",
+  "Video curto":"Vídeo curto no celular", "Alguem mostrando":"Alguém mostrando na prática",
+  "Aula presencial":"Aula presencial", "Texto":"Texto ou apostila", "Audio":"Áudio",
+  "Nenhum":"Não gosta de nenhum jeito",
+  "Tecnica da funcao":"A técnica da função", "Atendimento":"Atendimento e cliente",
+  "Bebidas":"Vinhos, drinks e bebidas", "Cozinha":"Cozinha e pratos",
+  "Idiomas":"Inglês ou espanhol", "Lideranca":"Liderar equipe",
+  "Gestao":"Números e gestão", "Nada":"Nada, já sabe o que precisa"
+};
+const rotulo = r => ROTULOS[r] || r;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function barra(rot, val, det, pessoas, tom){
+  const vazio = (val === null || val === undefined);
+  return '<div class="linha"><div class="topo"><div><div class="rot">' + esc(rotulo(rot)) + '</div>' +
+    (det ? '<div class="det">' + esc(det) + '</div>' : '') +
+    (pessoas !== undefined ? '<div class="pess">' + pessoas + ' pessoa' + (pessoas===1?'':'s') + '</div>' : '') +
+    '</div>' +
+    (vazio ? '<div class="np">poucos</div>' : '<div class="val">' + val.toFixed(1).replace('.',',') + '%</div>') +
+    '</div>' +
+    (vazio ? '' : '<div class="trilho"><div class="fill ' + (tom||'') + '" data-w="' + val + '"></div></div>') +
+    '</div>';
+}
+
+function grupo(titulo, itens){
+  if(!itens.length) return '';
+  return '<h2>' + esc(titulo) + '</h2><div class="card">' + itens.join('') + '</div>';
+}
+
+function desenhar(d){
+  const v = VEREDITO[d.veredito] || VEREDITO.poucos;
+  let h = '';
+
+  h += '<div class="card hero" style="margin-top:18px">' +
+       '<div class="num">' + Number(d.nucleo).toFixed(1).replace('.',',') + '%</div>' +
+       '<div class="rot">Núcleo provável de usuários</div>' +
+       '<div class="exp">Quem tem intenção alta de abrir <b>e</b> já busca conteúdo do trabalho hoje ' +
+       '<b>e</b> tem tempo e celular <b>e</b> diz que o certificado mudaria muito. Só entra quem cumpre os quatro.</div>' +
+       '<div class="vered ' + v.cl + '"><span class="ic">' + v.ic + '</span><span>' + v.tx + '</span></div>' +
+       '</div>';
+
+  h += '<div class="tiles">' +
+       '<div class="tile"><div class="v">' + d.respostas + '</div><div class="l">respostas</div></div>' +
+       '<div class="tile"><div class="v">' + d.validas + '</div><div class="l">acima de 90 segundos</div></div>' +
+       '<div class="tile"><div class="v">' + String(d.minutos_medianos).replace('.',',') + '</div><div class="l">minutos, mediana</div></div>' +
+       '<div class="tile"><div class="v">' + Number(d.pct_celular).toFixed(0) + '%</div><div class="l">pelo celular</div></div>' +
+       '</div>';
+
+  if(d.respostas === 0){
+    h += '<div class="card" style="margin-top:22px"><div class="rot">Nenhuma resposta ainda.</div>' +
+         '<div class="det" style="margin-top:6px">Assim que as primeiras chegarem, os números aparecem aqui sozinhos.</div></div>';
+    return h;
+  }
+
+  h += grupo('Os sinais, separados', d.sinais.map(s =>
+        barra(s.rot, s.v, s.det, undefined, s.rot.indexOf('Wi-Fi') >= 0 ? 'at' : '')));
+  h += '<div class="nota">O segundo sinal é o mais confiável de todos: mede o que a pessoa já faz hoje, não o que ela diz que faria.</div>';
+
+  const empresa = (d.pra_quem.find(x => x.rot === 'Mais para a empresa') || {}).v || 0;
+  h += grupo('Isso serve mais pra quem?', d.pra_quem.map(x =>
+        barra(x.rot, x.v, '', undefined, x.rot === 'Mais para a empresa' && empresa > 40 ? 'se' : '')));
+  if(empresa > 40){
+    h += '<div class="aviso"><b>Atenção:</b> mais de 40% leem a MISE como ferramenta da empresa, não como algo deles. ' +
+         'Isso é problema de posicionamento, e nenhuma funcionalidade nova resolve.</div>';
+  }
+
+  ['carreira','idade','funcao'].forEach(eixo => {
+    const itens = d.segmentos.filter(s => s.eixo === eixo)
+      .map(s => barra(s.rot, s.v, '', s.pessoas));
+    h += grupo('Onde está o núcleo — ' + TITULOS[eixo].toLowerCase(), itens);
+  });
+  h += '<div class="nota">A resposta certa pode não ser "sim" nem "não", e sim "só no bar" ou "só em quem quer carreira". ' +
+       'Isso não invalida o negócio: muda o tamanho dele e a forma de vender.</div>';
+
+  ['barreira','formato','tema'].forEach(eixo => {
+    const itens = d.listas.filter(s => s.eixo === eixo)
+      .map(s => barra(s.rot, s.v, '', undefined, eixo === 'barreira' ? 'at' : ''));
+    h += grupo(TITULOS[eixo], itens);
+  });
+
+  return h;
+}
+
+async function carregar(){
+  const app = document.getElementById('app');
+  app.innerHTML = '<div class="carreg">Buscando os dados...</div>';
+  try{
+    const r = await fetch(API, {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    document.getElementById('sub').textContent =
+      'Atualizado em ' + d.atualizado_em + ' · atualiza sozinho a cada resposta';
+    app.innerHTML = desenhar(d);
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.fill').forEach(f => {
+        f.style.width = Math.max(0, Math.min(100, parseFloat(f.dataset.w))) + '%';
+      });
+    });
+  }catch(e){
+    app.innerHTML = '<div class="erro"><b>Não consegui buscar os dados.</b><br>' + esc(e.message) +
+      '<br><button class="rec" onclick="carregar()">Tentar de novo</button></div>';
+  }
+}
+carregar();
+setInterval(carregar, 120000);
+</script>
+</body>
+</html>
