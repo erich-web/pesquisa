@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E9F6E">
+<meta name="robots" content="noindex, nofollow">
+<title>Pesquisa — quem trabalha em salão, bar e cozinha</title>
+<style>
+:root{
+  --acc:#0E9F6E; --acc-d:#0B7E57; --acc-l:#E8F6F0;
+  --ink:#14181F; --ink2:#3C4753; --dim:#6E7C8A; --line:#DFE4E9;
+  --bg:#F6F7F9; --card:#FFFFFF; --warn:#B45309; --red:#C0392B;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;max-width:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.5;min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;align-items:center;
+}
+.wrap{width:100%;max-width:560px;flex:1;display:flex;flex-direction:column}
+
+/* barra de progresso */
+header{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 18px 8px;width:100%}
+.pbar{height:6px;background:#E4E8EC;border-radius:4px;overflow:hidden}
+.pbar>span{display:block;height:100%;width:0;background:var(--acc);border-radius:4px;transition:width .35s ease}
+.pmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:6px;font-variant-numeric:tabular-nums}
+
+main{flex:1;padding:6px 18px 24px;width:100%}
+.step{display:none;animation:in .25s ease}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.kick{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+h1{font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin-bottom:12px}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.015em;font-weight:800;margin-bottom:4px}
+p{margin-bottom:14px;color:var(--ink2)}
+.lead{font-size:18px;color:var(--ink2)}
+.sm{font-size:14px;color:var(--dim);line-height:1.45}
+
+.q{margin:26px 0 0}
+.q:first-of-type{margin-top:18px}
+.qt{font-size:18px;font-weight:700;line-height:1.35;margin-bottom:4px}
+.qh{font-size:13.5px;color:var(--dim);margin-bottom:10px;line-height:1.4}
+
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  display:flex;align-items:center;gap:11px;background:var(--card);border:1.5px solid var(--line);
+  border-radius:11px;padding:14px 14px;font-size:16.5px;line-height:1.3;cursor:pointer;
+  transition:border-color .12s, background .12s;min-height:52px;color:var(--ink);text-align:left;
+  font-family:inherit;width:100%
+}
+.opt:active{background:#F0F2F4}
+.opt .mk{width:22px;height:22px;border-radius:50%;border:2px solid #C3CBD3;flex-shrink:0;position:relative;transition:.12s}
+.opt.multi .mk{border-radius:6px}
+.opt.sel{border-color:var(--acc);background:var(--acc-l)}
+.opt.sel .mk{border-color:var(--acc);background:var(--acc)}
+.opt.sel .mk::after{content:'';position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.opt.dis{opacity:.42;pointer-events:none}
+
+/* escala 0 a 10 — duas fileiras, alvo de toque confortável */
+.scale{display:flex;flex-wrap:wrap;gap:7px}
+.scale button{
+  flex:1 1 calc(16.666% - 7px);min-width:44px;height:50px;
+  border:1.5px solid var(--line);background:var(--card);border-radius:9px;
+  font-size:17px;font-weight:700;font-family:inherit;color:var(--ink);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0}
+.scale button.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+.slbl{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:7px}
+
+textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:11px;padding:13px;font-size:16.5px;
+  font-family:inherit;line-height:1.45;color:var(--ink);background:var(--card);resize:vertical;min-height:96px}
+textarea:focus{outline:none;border-color:var(--acc)}
+
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.box.g{background:var(--acc-l);border-color:#BFE5D6}
+.box.q{background:#FFF9EC;border-color:#F0DFB8}
+.box h3{font-size:16px;font-weight:800;margin-bottom:7px}
+.box p:last-child{margin-bottom:0}
+.box .lst{margin:8px 0 0 18px;font-size:15.5px;color:var(--ink2);line-height:1.7}
+
+.bottom{
+  position:sticky;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line);
+  padding:12px 18px calc(14px + env(safe-area-inset-bottom));width:100%;
+  box-shadow:0 -8px 18px rgba(20,24,31,.06)}
+nav{display:flex;gap:10px}
+.btn{
+  flex:1;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:16px;
+  font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;letter-spacing:-.01em;min-height:56px}
+.btn:active{background:var(--acc-d)}
+.btn[disabled]{background:#B9C4CD;cursor:default}
+.btn.ghost{flex:0 0 96px;background:transparent;border:1.5px solid var(--line);color:var(--ink2);font-weight:700}
+.err{color:var(--red);font-size:14.5px;font-weight:700;margin-bottom:10px;display:none;line-height:1.35}
+.err.on{display:block}
+
+.center{text-align:center;padding-top:26px}
+.tick{width:76px;height:76px;border-radius:50%;background:var(--acc);margin:0 auto 18px;
+  display:flex;align-items:center;justify-content:center}
+.tick::after{content:'';width:20px;height:38px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(42deg);margin-top:-8px}
+.spin{width:44px;height:44px;border:4px solid #DDE3E8;border-top-color:var(--acc);border-radius:50%;
+  margin:0 auto 18px;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer{font-size:12px;color:#96A2AD;text-align:center;padding:0 18px 26px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="pbar"><span id="pb"></span></div>
+    <div class="pmeta"><span id="pnum"></span><span id="ptime"></span></div></header>
+
+  <main id="main">
+
+    <!-- ===================== 0 · ABERTURA ===================== -->
+    <section class="step on" data-s="0">
+      <div class="kick">Pesquisa anônima</div>
+      <h1>A gente quer saber o que você acha. De verdade.</h1>
+      <p class="lead">São 6 minutos. Não tem resposta certa nem errada, e ninguém vai saber que foi você quem respondeu.</p>
+
+      <div class="box g">
+        <h3>Como funciona</h3>
+        <ul class="lst">
+          <li><b>Ninguém aqui vê o que você respondeu.</b> Nem seu gerente, nem os donos.</li>
+          <li>Não pedimos seu nome, telefone, e-mail nem nada que te identifique.</li>
+          <li>Os resultados só aparecem juntos, no total. Nunca resposta por resposta.</li>
+          <li>Se quiser parar no meio, é só fechar. Nada acontece.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Por que estamos perguntando</h3>
+        <p style="font-size:16px">Estamos pensando em criar uma forma de quem trabalha em salão, bar e cozinha aprender mais e provar o que sabe. Antes de fazer qualquer coisa, queremos saber se isso serve para você — ou se é besteira.</p>
+        <p style="font-size:16px;margin-bottom:0"><b>Se você achar que não serve, essa é a resposta mais útil que você pode dar.</b></p>
+      </div>
+
+      <p class="sm">Ao continuar você concorda que suas respostas sejam usadas de forma anônima e agregada, conforme a LGPD.</p>
+    </section>
+
+    <!-- ===================== 1 · SOBRE VOCÊ ===================== -->
+    <section class="step" data-s="1">
+      <h2>Primeiro, sobre o seu trabalho</h2>
+      <p class="sm">Só para entender os grupos. Nada disso identifica você.</p>
+
+      <div class="q" data-k="unidade" data-req="1">
+        <div class="qt">1. Onde você trabalha?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Mercearia Campos"><span class="mk"></span>Mercearia Campos</button>
+          <button class="opt" data-v="Mercearia Amauri"><span class="mk"></span>Mercearia Amauri</button>
+          <button class="opt" data-v="Bam Bam Café"><span class="mk"></span>Bam Bam Café</button>
+          <button class="opt" data-v="Via Campos"><span class="mk"></span>Via Campos</button>
+          <button class="opt" data-v="Outra casa do grupo"><span class="mk"></span>Outra casa do grupo</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="funcao" data-req="1">
+        <div class="qt">2. O que você faz?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Salão e atendimento"><span class="mk"></span>Salão e atendimento (garçom, cumim, hostess)</button>
+          <button class="opt" data-v="Cozinha"><span class="mk"></span>Cozinha (cozinheiro, auxiliar, chapeiro)</button>
+          <button class="opt" data-v="Bar"><span class="mk"></span>Bar (bartender, barback, barista)</button>
+          <button class="opt" data-v="Caixa ou recepção"><span class="mk"></span>Caixa ou recepção</button>
+          <button class="opt" data-v="Limpeza e apoio"><span class="mk"></span>Limpeza e apoio</button>
+          <button class="opt" data-v="Liderança"><span class="mk"></span>Sou líder, encarregado ou gerente</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="tempo_casa" data-req="1">
+        <div class="qt">3. Há quanto tempo você trabalha aqui?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="menos de 3 meses"><span class="mk"></span>Menos de 3 meses</button>
+          <button class="opt" data-v="3 a 6 meses"><span class="mk"></span>De 3 a 6 meses</button>
+          <button class="opt" data-v="6 meses a 1 ano"><span class="mk"></span>De 6 meses a 1 ano</button>
+          <button class="opt" data-v="1 a 2 anos"><span class="mk"></span>De 1 a 2 anos</button>
+          <button class="opt" data-v="mais de 2 anos"><span class="mk"></span>Mais de 2 anos</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="tempo_ramo" data-req="1">
+        <div class="qt">4. E no ramo de bar, restaurante ou hotel, somando tudo?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="menos de 1 ano"><span class="mk"></span>Menos de 1 ano</button>
+          <button class="opt" data-v="1 a 3 anos"><span class="mk"></span>De 1 a 3 anos</button>
+          <button class="opt" data-v="3 a 5 anos"><span class="mk"></span>De 3 a 5 anos</button>
+          <button class="opt" data-v="5 a 10 anos"><span class="mk"></span>De 5 a 10 anos</button>
+          <button class="opt" data-v="mais de 10 anos"><span class="mk"></span>Mais de 10 anos</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="idade" data-req="1">
+        <div class="qt">5. Qual a sua idade?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="ate 21"><span class="mk"></span>Até 21 anos</button>
+          <button class="opt" data-v="22 a 29"><span class="mk"></span>De 22 a 29 anos</button>
+          <button class="opt" data-v="30 a 39"><span class="mk"></span>De 30 a 39 anos</button>
+          <button class="opt" data-v="40 ou mais"><span class="mk"></span>40 anos ou mais</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2 · VOCÊ E O RAMO ===================== -->
+    <section class="step" data-s="2">
+      <h2>Você e esse ramo</h2>
+
+      <div class="q" data-k="futuro_ramo" data-req="1">
+        <div class="qt">6. Você se vê trabalhando com bar, restaurante ou hotel daqui a 5 anos?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Carreira"><span class="mk"></span>Sim, quero fazer carreira nisso</button>
+          <button class="opt" data-v="Talvez"><span class="mk"></span>Talvez, ainda não sei</button>
+          <button class="opt" data-v="Temporario"><span class="mk"></span>Não, para mim isso é temporário</button>
+          <button class="opt" data-v="Nao sei"><span class="mk"></span>Não faço ideia</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="proximo_passo" data-req="1">
+        <div class="qt">7. Se dependesse só de você, qual seria o seu próximo passo?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Continuar na funcao"><span class="mk"></span>Continuar fazendo o que faço, mas melhor</button>
+          <button class="opt" data-v="Subir de cargo"><span class="mk"></span>Subir de cargo</button>
+          <button class="opt" data-v="Mudar de area no ramo"><span class="mk"></span>Mudar de área, mas continuar no ramo</button>
+          <button class="opt" data-v="Sair do ramo"><span class="mk"></span>Sair desse ramo</button>
+          <button class="opt" data-v="Abrir meu negocio"><span class="mk"></span>Ter meu próprio negócio um dia</button>
+          <button class="opt" data-v="Nao sei"><span class="mk"></span>Não sei</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="quem_ensina" data-req="1">
+        <div class="qt">8. Hoje, no trabalho, tem alguém que te ensina as coisas?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Sempre tem alguem"><span class="mk"></span>Sim, sempre tem alguém</button>
+          <button class="opt" data-v="As vezes"><span class="mk"></span>Às vezes</button>
+          <button class="opt" data-v="Quase nunca"><span class="mk"></span>Quase nunca</button>
+          <button class="opt" data-v="Aprendi sozinho"><span class="mk"></span>Aprendi sozinho, olhando os outros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3 · O QUE VOCÊ JÁ FAZ ===================== -->
+    <section class="step" data-s="3">
+      <h2>O que você já faz hoje</h2>
+      <p class="sm">Essa parte é a mais importante da pesquisa. Responda pelo que você faz de verdade, não pelo que acha que deveria fazer.</p>
+
+      <div class="q" data-k="ve_video" data-req="1">
+        <div class="qt">9. Com que frequência você vê vídeo, reels ou TikTok sobre o seu trabalho?</div>
+        <div class="qh">Técnica, drink, prato, atendimento, truque de cozinha, essas coisas.</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Quase todo dia"><span class="mk"></span>Quase todo dia</button>
+          <button class="opt" data-v="Algumas vezes por semana"><span class="mk"></span>Algumas vezes por semana</button>
+          <button class="opt" data-v="De vez em quando"><span class="mk"></span>De vez em quando</button>
+          <button class="opt" data-v="Quase nunca"><span class="mk"></span>Quase nunca</button>
+          <button class="opt" data-v="Nunca"><span class="mk"></span>Nunca vi</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="pesquisou" data-req="1">
+        <div class="qt">10. Você já pegou o celular para procurar como fazer alguma coisa do trabalho?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Varias vezes"><span class="mk"></span>Sim, várias vezes</button>
+          <button class="opt" data-v="Uma ou outra vez"><span class="mk"></span>Sim, uma ou outra vez</button>
+          <button class="opt" data-v="Nunca"><span class="mk"></span>Nunca</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="fez_curso" data-req="1">
+        <div class="qt">11. Você já fez algum curso por conta própria ligado ao seu trabalho?</div>
+        <div class="qh">Qualquer curso: barista, bartender, confeitaria, atendimento, inglês, online ou presencial.</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Fiz e terminei"><span class="mk"></span>Fiz e terminei</button>
+          <button class="opt" data-v="Comecei e nao terminei"><span class="mk"></span>Comecei mas não terminei</button>
+          <button class="opt" data-v="Quis mas nao deu"><span class="mk"></span>Quis fazer mas não deu (dinheiro, tempo, horário)</button>
+          <button class="opt" data-v="Nunca fiz"><span class="mk"></span>Nunca fiz e nunca pensei nisso</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="pagou_do_bolso" data-req="1">
+        <div class="qt">12. Você já pagou do seu bolso por alguma coisa do trabalho?</div>
+        <div class="qh">Faca, coqueteleira, curso, livro, sapato bom, ferramenta.</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Sim"><span class="mk"></span>Sim, já paguei</button>
+          <button class="opt" data-v="Nao"><span class="mk"></span>Não, nunca</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="ja_ensinou" data-req="1">
+        <div class="qt">13. Você já ensinou alguém no trabalho a fazer alguma coisa?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Varias vezes"><span class="mk"></span>Sim, várias vezes</button>
+          <button class="opt" data-v="Algumas vezes"><span class="mk"></span>Sim, algumas vezes</button>
+          <button class="opt" data-v="Nunca"><span class="mk"></span>Nunca</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4 · A IDEIA ===================== -->
+    <section class="step" data-s="4">
+      <h2>Agora a ideia</h2>
+      <p class="sm">Leia com calma e depois diga o que você realmente achou.</p>
+
+      <div class="box q">
+        <h3>Imagine um aplicativo no seu celular assim:</h3>
+        <ul class="lst">
+          <li>Vídeos de <b>4 minutos</b>, gravados aqui mesmo, com gente da casa mostrando como se faz.</li>
+          <li>Depois do vídeo, um <b>desafio rápido</b> para ver se você pegou.</li>
+          <li>De vez em quando, uma <b>prova prática</b>: você faz a tarefa de verdade e alguém grava. Um avaliador assiste e te diz o que ficou bom e o que faltou.</li>
+          <li>Quando você passa, ganha um <b>certificado que é seu</b> — e continua valendo se você sair daqui.</li>
+          <li>Cada certificado te aproxima de um <b>cargo melhor e de um salário maior</b>.</li>
+        </ul>
+      </div>
+
+      <div class="q" data-k="reacao" data-req="1">
+        <div class="qt">14. Sinceramente: o que você achou?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Muito bom quero"><span class="mk"></span>Achei muito bom, eu quero</button>
+          <button class="opt" data-v="Bom"><span class="mk"></span>Achei bom</button>
+          <button class="opt" data-v="Tanto faz"><span class="mk"></span>Tanto faz para mim</button>
+          <button class="opt" data-v="Nao achei util"><span class="mk"></span>Não achei que serviria para mim</button>
+          <button class="opt" data-v="Achei ruim"><span class="mk"></span>Achei ruim</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="chance_abrir" data-req="1">
+        <div class="qt">15. De 0 a 10, qual a chance real de você abrir esse app na semana que vem?</div>
+        <div class="qh">Pense no seu dia de verdade, com o cansaço e a correria. Não tem problema dar nota baixa.</div>
+        <div class="scale" data-scale>
+          <button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button>
+          <button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button>
+          <button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button>
+          <button data-v="9">9</button><button data-v="10">10</button>
+        </div>
+        <div class="slbl"><span>0 = não abriria</span><span>10 = abriria com certeza</span></div>
+      </div>
+
+      <div class="q" data-k="pra_quem" data-req="1">
+        <div class="qt">16. Uma coisa dessas seria mais para ajudar quem?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Mais pra mim"><span class="mk"></span>Mais para mim</button>
+          <button class="opt" data-v="Pros dois igual"><span class="mk"></span>Para mim e para a empresa, igual</button>
+          <button class="opt" data-v="Mais pra empresa"><span class="mk"></span>Mais para a empresa</button>
+          <button class="opt" data-v="Nao sei"><span class="mk"></span>Não sei dizer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5 · O CUSTO REAL ===================== -->
+    <section class="step" data-s="5">
+      <h2>Onde isso caberia na sua vida</h2>
+      <p class="sm">Aqui a gente quer o real, não o ideal.</p>
+
+      <div class="q" data-k="quando_usaria" data-req="1" data-max="2">
+        <div class="qt">17. Quando você conseguiria usar? <span style="color:var(--dim);font-weight:600">Escolha até 2</span></div>
+        <div class="opts" data-multi data-max="2">
+          <button class="opt multi" data-v="Antes do turno"><span class="mk"></span>Antes do turno começar</button>
+          <button class="opt multi" data-v="No intervalo"><span class="mk"></span>No intervalo</button>
+          <button class="opt multi" data-v="Depois do turno"><span class="mk"></span>Depois do turno</button>
+          <button class="opt multi" data-v="Na folga"><span class="mk"></span>Na folga</button>
+          <button class="opt multi" data-v="No caminho"><span class="mk"></span>No caminho de casa</button>
+          <button class="opt multi" data-v="Nao teria hora"><span class="mk"></span>Sinceramente, não teria hora</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="tempo_semana" data-req="1">
+        <div class="qt">18. Quanto tempo por semana, sendo realista?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Nenhum"><span class="mk"></span>Nenhum</button>
+          <button class="opt" data-v="ate 15 min"><span class="mk"></span>Até 15 minutos</button>
+          <button class="opt" data-v="15 a 30 min"><span class="mk"></span>De 15 a 30 minutos</button>
+          <button class="opt" data-v="30 a 60 min"><span class="mk"></span>De 30 minutos a 1 hora</button>
+          <button class="opt" data-v="mais de 1h"><span class="mk"></span>Mais de 1 hora</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="celular_dados" data-req="1">
+        <div class="qt">19. Você usaria o seu próprio celular e a sua internet?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Sem problema"><span class="mk"></span>Sim, sem problema</button>
+          <button class="opt" data-v="So com Wi-Fi"><span class="mk"></span>Só se tivesse Wi-Fi aqui no trabalho</button>
+          <button class="opt" data-v="So se empresa pagar"><span class="mk"></span>Só se a empresa pagasse os dados</button>
+          <button class="opt" data-v="Nao usaria"><span class="mk"></span>Não usaria meu celular para isso</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="15min_intervalo" data-req="1">
+        <div class="qt">20. E se fossem 15 minutos do seu intervalo?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Faria sempre"><span class="mk"></span>Faria sempre</button>
+          <button class="opt" data-v="Faria as vezes"><span class="mk"></span>Faria às vezes</button>
+          <button class="opt" data-v="So se fosse pago"><span class="mk"></span>Só se esse tempo fosse pago</button>
+          <button class="opt" data-v="Nao faria"><span class="mk"></span>Não faria. Intervalo é meu</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="sem_recompensa" data-req="1">
+        <div class="qt">21. E se a empresa não desse nada em troca — nem prêmio, nem aumento na hora?</div>
+        <div class="qh">Só o certificado e o que você aprendeu.</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Faria assim mesmo"><span class="mk"></span>Faria assim mesmo</button>
+          <button class="opt" data-v="Talvez"><span class="mk"></span>Talvez</button>
+          <button class="opt" data-v="Nao faria"><span class="mk"></span>Não faria</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6 · O CERTIFICADO ===================== -->
+    <section class="step" data-s="6">
+      <h2>Sobre o certificado</h2>
+
+      <div class="q" data-k="valor_certificado" data-req="1">
+        <div class="qt">22. Imagine que você tirasse um certificado que qualquer restaurante ou hotel reconhece. Isso mudaria alguma coisa para você?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Mudaria muito"><span class="mk"></span>Mudaria muito</button>
+          <button class="opt" data-v="Mudaria um pouco"><span class="mk"></span>Mudaria um pouco</button>
+          <button class="opt" data-v="Nao mudaria nada"><span class="mk"></span>Não mudaria nada</button>
+          <button class="opt" data-v="Nao sei"><span class="mk"></span>Não sei</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="o_que_mudaria" data-req="1" data-max="2">
+        <div class="qt">23. O que mudaria? <span style="color:var(--dim);font-weight:600">Escolha até 2</span></div>
+        <div class="opts" data-multi data-max="2">
+          <button class="opt multi" data-v="Pedir aumento"><span class="mk"></span>Eu teria como pedir aumento</button>
+          <button class="opt multi" data-v="Emprego melhor"><span class="mk"></span>Conseguiria um emprego melhor</button>
+          <button class="opt multi" data-v="Mais seguranca"><span class="mk"></span>Eu me sentiria mais seguro no que faço</button>
+          <button class="opt multi" data-v="Mais respeito"><span class="mk"></span>Seria mais respeitado no trabalho</button>
+          <button class="opt multi" data-v="Mudar de funcao"><span class="mk"></span>Poderia mudar de função</button>
+          <button class="opt multi" data-v="Orgulho familia"><span class="mk"></span>Seria bom mostrar para a minha família</button>
+          <button class="opt multi" data-v="Nada mudaria"><span class="mk"></span>Nada mudaria de verdade</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="pagaria" data-req="1">
+        <div class="qt">24. Se a empresa não pagasse, você pagaria do seu bolso por um certificado desses?</div>
+        <div class="opts" data-single>
+          <button class="opt" data-v="Nao pagaria"><span class="mk"></span>Não pagaria nada</button>
+          <button class="opt" data-v="ate 20"><span class="mk"></span>Até R$ 20</button>
+          <button class="opt" data-v="20 a 50"><span class="mk"></span>De R$ 20 a R$ 50</button>
+          <button class="opt" data-v="50 a 100"><span class="mk"></span>De R$ 50 a R$ 100</button>
+          <button class="opt" data-v="mais de 100"><span class="mk"></span>Mais de R$ 100</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7 · O QUE APRENDER ===================== -->
+    <section class="step" data-s="7">
+      <h2>O que você quer aprender</h2>
+
+      <div class="q" data-k="tema" data-req="1" data-max="2">
+        <div class="qt">25. O que você mais gostaria de aprender? <span style="color:var(--dim);font-weight:600">Escolha até 2</span></div>
+        <div class="opts" data-multi data-max="2">
+          <button class="opt multi" data-v="Tecnica da funcao"><span class="mk"></span>A técnica da minha função, feita direito</button>
+          <button class="opt multi" data-v="Atendimento"><span class="mk"></span>Atendimento e lidar com cliente difícil</button>
+          <button class="opt multi" data-v="Bebidas"><span class="mk"></span>Vinhos, drinks e bebidas</button>
+          <button class="opt multi" data-v="Cozinha"><span class="mk"></span>Cozinha e pratos</button>
+          <button class="opt multi" data-v="Idiomas"><span class="mk"></span>Inglês ou espanhol</button>
+          <button class="opt multi" data-v="Lideranca"><span class="mk"></span>Como liderar uma equipe</button>
+          <button class="opt multi" data-v="Gestao"><span class="mk"></span>Números, custo e como o negócio funciona</button>
+          <button class="opt multi" data-v="Nada"><span class="mk"></span>Nada, já sei o que preciso</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="formato" data-req="1" data-max="2">
+        <div class="qt">26. Como você prefere aprender? <span style="color:var(--dim);font-weight:600">Escolha até 2</span></div>
+        <div class="opts" data-multi data-max="2">
+          <button class="opt multi" data-v="Video curto"><span class="mk"></span>Vídeo curto no celular</button>
+          <button class="opt multi" data-v="Alguem mostrando"><span class="mk"></span>Alguém me mostrando na prática, no trabalho</button>
+          <button class="opt multi" data-v="Aula presencial"><span class="mk"></span>Aula presencial, com professor</button>
+          <button class="opt multi" data-v="Texto"><span class="mk"></span>Texto ou apostila</button>
+          <button class="opt multi" data-v="Audio"><span class="mk"></span>Áudio, para ouvir no caminho</button>
+          <button class="opt multi" data-v="Nenhum"><span class="mk"></span>Não gosto de nenhum jeito</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8 · O QUE TRAVARIA ===================== -->
+    <section class="step" data-s="8">
+      <h2>O que poderia dar errado</h2>
+      <p class="sm">Essa parte vale ouro. Seja duro se precisar.</p>
+
+      <div class="q" data-k="barreira" data-req="1" data-max="2">
+        <div class="qt">27. O que te faria NÃO usar? <span style="color:var(--dim);font-weight:600">Escolha até 2</span></div>
+        <div class="opts" data-multi data-max="2">
+          <button class="opt multi" data-v="Sem tempo"><span class="mk"></span>Não tenho tempo, chego em casa acabado</button>
+          <button class="opt multi" data-v="Celular ruim"><span class="mk"></span>Meu celular é ruim ou não tenho internet sobrando</button>
+          <button class="opt multi" data-v="Nao gosto de estudar"><span class="mk"></span>Não gosto de estudar</button>
+          <button class="opt multi" data-v="Nao muda nada"><span class="mk"></span>Acho que não mudaria nada na minha vida</button>
+          <button class="opt multi" data-v="Vai ser chato"><span class="mk"></span>Acho que vai ser chato</button>
+          <button class="opt multi" data-v="Se for obrigado"><span class="mk"></span>Se virar obrigação, eu perco a vontade</button>
+          <button class="opt multi" data-v="Chefe vendo nota"><span class="mk"></span>Se o chefe ficar vendo as minhas notas</button>
+          <button class="opt multi" data-v="Nada me impediria"><span class="mk"></span>Nada. Eu usaria</button>
+        </div>
+      </div>
+
+      <div class="q" data-k="por_que_nao_usaria" data-req="0">
+        <div class="qt">28. Se esse app existisse e você não usasse, qual seria o motivo de verdade?</div>
+        <div class="qh">Escreva do seu jeito. Pode ser curto.</div>
+        <textarea maxlength="600" placeholder="Escreva aqui..."></textarea>
+      </div>
+
+      <div class="q" data-k="ficar_mais_tempo" data-req="0">
+        <div class="qt">29. Mudando de assunto: o que faria você ficar mais tempo trabalhando aqui?</div>
+        <textarea maxlength="600" placeholder="Escreva aqui..."></textarea>
+      </div>
+
+      <div class="q" data-k="dono_por_um_dia" data-req="0">
+        <div class="qt">30. E se você fosse o dono por um dia, o que mudaria primeiro?</div>
+        <textarea maxlength="600" placeholder="Escreva aqui..."></textarea>
+      </div>
+    </section>
+
+    <!-- ===================== 9 · ENVIANDO ===================== -->
+    <section class="step" data-s="9">
+      <div class="center">
+        <div class="spin" id="spin"></div>
+        <h2 id="sendTitle">Enviando suas respostas...</h2>
+        <p class="sm" id="sendMsg">Só um instante. Não feche a página.</p>
+        <div id="retryBox" style="display:none;margin-top:22px">
+          <div class="box q" style="text-align:left">
+            <h3>Não conseguimos enviar agora</h3>
+            <p style="font-size:15.5px;margin-bottom:0">Suas respostas estão guardadas aqui no seu celular. Verifique a internet e toque no botão abaixo. Se continuar não indo, avise quem te mandou o link.</p>
+          </div>
+          <button class="btn" style="margin-top:14px" onclick="enviar()">Tentar enviar de novo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 10 · FIM ===================== -->
+    <section class="step" data-s="10">
+      <div class="center">
+        <div class="tick"></div>
+        <h2>Pronto. Obrigado de verdade.</h2>
+        <p class="lead" style="margin-top:10px">Sua resposta chegou e é anônima.</p>
+        <div class="box g" style="text-align:left;margin-top:22px">
+          <h3>O que acontece agora</h3>
+          <p style="font-size:16px;margin-bottom:0">Em até 15 dias a gente volta com o resultado geral e com o que vai mudar por causa dele. Sem enrolação: se a maioria disser que não serve, a gente não faz.</p>
+        </div>
+        <p class="sm" style="margin-top:20px">Pode fechar a página.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="bottom" id="bottom">
+    <div class="err" id="err">Responda todas as perguntas desta tela para continuar.</div>
+    <nav id="nav">
+      <button class="btn ghost" id="back" onclick="ir(-1)">Voltar</button>
+      <button class="btn" id="next" onclick="ir(1)">Começar</button>
+    </nav>
+  </div>
+  <footer>Pesquisa anônima · nenhum dado pessoal é coletado<br>Suas respostas não são vistas individualmente por ninguém da empresa.</footer>
+</div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO
+   Deixe VAZIO se a pesquisa estiver hospedada no Supabase —
+   ela envia as respostas para o próprio endereço.
+   Preencha só se você hospedar em outro lugar (GitHub Pages etc.)
+   e quiser mandar para um endereço diferente.
+   ============================================================ */
+const ENDPOINT = "https://gqcjuivtogtqapqyjpns.supabase.co/functions/v1/pesquisa-mise";
+const DESTINO  = ENDPOINT || (location.origin + location.pathname);
+/* ============================================================ */
+
+const LAST = 10, SEND = 9, TOTAL_Q = 30;
+let cur = 0;
+const R = {};                                  // respostas
+const t0 = Date.now();
+const SID = (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 18);
+
+/* ---------- restaura rascunho ---------- */
+try{
+  const d = JSON.parse(localStorage.getItem('mise_pesq') || '{}');
+  if(d && d.R) Object.assign(R, d.R);
+}catch(e){}
+function salvar(){ try{ localStorage.setItem('mise_pesq', JSON.stringify({R, t:Date.now()})); }catch(e){} }
+
+/* ---------- seleção ---------- */
+document.querySelectorAll('.opts').forEach(box=>{
+  const q = box.closest('.q'), k = q.dataset.k;
+  const multi = box.hasAttribute('data-multi');
+  const max = parseInt(box.dataset.max || '99', 10);
+  box.querySelectorAll('.opt').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      if(multi){
+        const sel = [...box.querySelectorAll('.opt.sel')];
+        if(b.classList.contains('sel')) b.classList.remove('sel');
+        else { if(sel.length >= max) return; b.classList.add('sel'); }
+        R[k] = [...box.querySelectorAll('.opt.sel')].map(x=>x.dataset.v).join(' | ');
+        const n = box.querySelectorAll('.opt.sel').length;
+        box.querySelectorAll('.opt').forEach(x=>x.classList.toggle('dis', n>=max && !x.classList.contains('sel')));
+      } else {
+        box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+        b.classList.add('sel');
+        R[k] = b.dataset.v;
+      }
+      salvar(); erro(false);
+    });
+  });
+});
+document.querySelectorAll('[data-scale]').forEach(box=>{
+  const k = box.closest('.q').dataset.k;
+  box.querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      box.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel'); R[k] = b.dataset.v; salvar(); erro(false);
+    });
+  });
+});
+document.querySelectorAll('textarea').forEach(t=>{
+  const k = t.closest('.q').dataset.k;
+  t.addEventListener('input', ()=>{ R[k] = t.value.trim(); salvar(); });
+});
+
+/* ---------- pinta o que já estava salvo ---------- */
+function pintar(){
+  document.querySelectorAll('.q').forEach(q=>{
+    const k = q.dataset.k, v = R[k];
+    if(v === undefined || v === '') return;
+    const box = q.querySelector('.opts');
+    if(box){
+      const vals = String(v).split(' | ');
+      box.querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel', vals.includes(b.dataset.v)));
+      const max = parseInt(box.dataset.max || '99', 10);
+      const n = box.querySelectorAll('.opt.sel').length;
+      box.querySelectorAll('.opt').forEach(x=>x.classList.toggle('dis', n>=max && !x.classList.contains('sel')));
+    }
+    const sc = q.querySelector('[data-scale]');
+    if(sc) sc.querySelectorAll('button').forEach(b=>b.classList.toggle('sel', b.dataset.v === String(v)));
+    const ta = q.querySelector('textarea');
+    if(ta) ta.value = v;
+  });
+}
+pintar();
+
+/* ---------- navegação ---------- */
+function erro(on){ document.getElementById('err').classList.toggle('on', !!on); }
+
+function valida(){
+  const step = document.querySelector('.step[data-s="'+cur+'"]');
+  let falta = null;
+  step.querySelectorAll('.q[data-req="1"]').forEach(q=>{
+    if(falta) return;
+    const v = R[q.dataset.k];
+    if(v === undefined || v === '') falta = q;
+  });
+  if(falta){
+    erro(true);
+    falta.scrollIntoView({behavior:'smooth', block:'center'});
+    return false;
+  }
+  return true;
+}
+
+function ir(d){
+  if(d > 0 && cur >= 1 && cur <= 8 && !valida()) return;
+  const alvo = cur + d;
+  if(alvo < 0) return;
+  mostrar(alvo);
+  if(alvo === SEND) enviar();
+}
+
+function mostrar(n){
+  cur = n;
+  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on', +s.dataset.s === n));
+  window.scrollTo({top:0, behavior:'instant'});
+  erro(false);
+
+  const back = document.getElementById('back');
+  const next = document.getElementById('next');
+  document.getElementById('bottom').style.display = (n >= SEND) ? 'none' : 'block';
+  back.style.display = (n === 0) ? 'none' : 'block';
+  next.textContent = (n === 0) ? 'Começar' : (n === 8 ? 'Enviar respostas' : 'Continuar');
+
+  const pct = n === 0 ? 0 : Math.min(100, Math.round((n / 8) * 100));
+  document.getElementById('pb').style.width = pct + '%';
+  document.getElementById('pnum').textContent = (n >= 1 && n <= 8) ? ('Parte ' + n + ' de 8') : '';
+  const rest = Math.max(1, Math.round(6 * (1 - (n/8))));
+  document.getElementById('ptime').textContent = (n >= 1 && n <= 8) ? ('cerca de ' + rest + ' min') : (n === 0 ? '6 minutos' : '');
+}
+
+/* ---------- envio ---------- */
+const CAMPOS = ["sid","inicio","fim","duracao_seg","dispositivo",
+  "unidade","funcao","tempo_casa","tempo_ramo","idade",
+  "futuro_ramo","proximo_passo","quem_ensina",
+  "ve_video","pesquisou","fez_curso","pagou_do_bolso","ja_ensinou",
+  "reacao","chance_abrir","pra_quem",
+  "quando_usaria","tempo_semana","celular_dados","15min_intervalo","sem_recompensa",
+  "valor_certificado","o_que_mudaria","pagaria",
+  "tema","formato",
+  "barreira","por_que_nao_usaria","ficar_mais_tempo","dono_por_um_dia"];
+
+function montar(){
+  const dur = Math.round((Date.now() - t0)/1000);
+  const movel = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  const base = {
+    sid: SID,
+    inicio: new Date(t0).toISOString(),
+    fim: new Date().toISOString(),
+    duracao_seg: dur,
+    dispositivo: movel ? 'celular' : 'computador'
+  };
+  const out = {};
+  CAMPOS.forEach(c => out[c] = (base[c] !== undefined ? base[c] : (R[c] !== undefined ? R[c] : '')));
+  return out;
+}
+
+let enviando = false;
+async function enviar(){
+  if(enviando) return;
+  enviando = true;
+  document.getElementById('spin').style.display = 'block';
+  document.getElementById('sendTitle').textContent = 'Enviando suas respostas...';
+  document.getElementById('sendMsg').style.display = 'block';
+  document.getElementById('retryBox').style.display = 'none';
+
+  const payload = montar();
+  let ok = false;
+  try{
+    const r = await fetch(DESTINO, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    const txt = await r.text();
+    ok = r.ok && txt.indexOf('ok') !== -1;
+  }catch(e){
+    try{ // último recurso: envia sem poder ler a resposta
+      await fetch(DESTINO, { method:'POST', mode:'no-cors', body: JSON.stringify(payload) });
+      ok = true;
+    }catch(e2){ ok = false; }
+  }
+  enviando = false;
+
+  if(ok){
+    try{ localStorage.removeItem('mise_pesq'); }catch(e){}
+    mostrar(LAST);
+  } else {
+    document.getElementById('spin').style.display = 'none';
+    document.getElementById('sendTitle').textContent = 'Ops';
+    document.getElementById('sendMsg').style.display = 'none';
+    document.getElementById('retryBox').style.display = 'block';
+  }
+}
+
+mostrar(0);
+</script>
+</body>
+</html>
